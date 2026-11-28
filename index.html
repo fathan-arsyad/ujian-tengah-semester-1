@@ -121,6 +121,7 @@ const questions=[
 {c:5,q:"Nama pendiri Dinasti Fathimiyah yang disebut dalam soal adalah …",o:["Al-Mu’tasim","Abdullah al-Mahdi Billah","Harun al-Rasyid","Al-Hakim bi Amrillah"],a:1,e:"Abdullah al-Mahdi Billah atau Ubaidillah Al-Mahdi disebut sebagai pendiri Daulah Fathimiyah.",p:44},
 {c:5,q:"Mazhab yang dianut Dinasti Fathimiyah menurut soal adalah …",o:["Sunni Hanafi","Sunni Maliki","Syiah Ismailiyah","Syiah Zaidiyah"],a:2,e:"Pada bagian soal dan materi, Daulah Fathimiyah dikaitkan dengan Syiah Ismailiyah.",p:44}
 ];
+questions.forEach((q,i)=>{q.id=i+1});
 const app=document.getElementById("app");
 const LETTERS=["A","B","C","D"];
 const stored=readStore();
@@ -219,7 +220,7 @@ const a=document.getElementById("again");if(a)a.onclick=()=>startQuiz(null,"exam
 const b=document.getElementById("first-exam");if(b)b.onclick=()=>startQuiz(null,"exam");
 const cl=document.getElementById("clear-history");if(cl)cl.onclick=()=>{if(confirm("Hapus seluruh riwayat simulasi pada browser ini?")){delete stored.attempts;delete stored.bestScore;delete stored.lastScore;delete stored.lastDate;saveStore();renderHistory()}};
 }
-document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.nav;if(n==="home")renderHome();if(n==="study")renderStudy();if(n==="chapters")renderChapters();if(n==="history")renderHistory()}));
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null}const n=b.dataset.nav;if(n==="home")renderHome();if(n==="study")renderStudy();if(n==="chapters")renderChapters();if(n==="history")renderHistory()}));
 window.addEventListener("beforeunload",()=>{if(timer)clearInterval(timer)});
 renderHome();
 })();
